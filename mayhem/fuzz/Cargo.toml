@@ -1,0 +1,32 @@
+[package]
+name = "jql-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+
+[dependencies.jql]
+path = "../.."
+# The CLI-only features (async-std/clap/colored_json) pull in an ancient value-bag transitive
+# dependency (via log's kv feature) that fails to compile under a current nightly (raw-pointer
+# patterns became a hard error, rust-lang/rust#70861). selectors_parser() lives in lib.rs, which
+# never touches those features, so building without them sidesteps the broken dependency.
+default-features = false
+
+# Prevent this from interfering with workspaces
+[workspace]
+members = ["."]
+
+[profile.release]
+debug = 1
+
+[[bin]]
+name = "selectors_parser"
+path = "fuzz_targets/selectors_parser.rs"
+test = false
+doc = false

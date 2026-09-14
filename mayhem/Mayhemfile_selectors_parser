@@ -1,0 +1,7 @@
+project: savantenvs/jql
+target: selectors-parser-buggy-mhh-run-1
+# origin: https://app.mayhem.security/mayhemheroes/jql/selectors-parser/1
+
+cmds:
+  - cmd: /mayhem/selectors_parser
+    libfuzzer: true
